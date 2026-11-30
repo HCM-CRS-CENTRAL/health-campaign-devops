@@ -1,14 +1,7 @@
 ## JupyterHub for the CRS central instance, served at https://crs-central-instance.digit.org/jupyter/hub/
 ##
 ## Values: the chart's own values.yaml, then the `jupyterhub:` block of the env file
-## (merged over the root by the chart's _helpers-names.tpl), then the pinned hub secrets.
-##
-## crs-central-instance-jupyterhub-secrets.yaml pins hub.config.ConfigurableHTTPProxy.auth_token,
-## JupyterHub.cookie_secret and CryptKeeper.keys. The chart otherwise reuses them via lookup(),
-## which always misses under Argo CD's `helm template`, so they would be regenerated on every
-## render (proxy restarts on token change, users get logged out). It is a separate file from
-## crs-central-instance-secrets.yaml on purpose: the chart writes all of .Values into the hub
-## Secret, so passing the shared file would copy every platform secret into the jhub namespace.
+## (merged over the root by the chart's _helpers-names.tpl).
 ##
 ## valueFiles resolve relative to source.path (config-as-code/helm/charts/jupyterhub).
 apiVersion: argoproj.io/v1alpha1
@@ -28,11 +21,35 @@ spec:
       valueFiles:
         - values.yaml
         - ../../../environments/crs-central-instance.yaml
-        - secrets://../../../environments/crs-central-instance-jupyterhub-secrets.yaml
 
   destination:
     server: https://kubernetes.default.svc
     namespace: jhub
+
+  ## The chart auto-generates hub.config.JupyterHub.cookie_secret and
+  ## hub.config.CryptKeeper.keys, reusing the live values via lookup(). lookup() always
+  ## misses under Argo CD's `helm template`, so every render produces new random values
+  ## (and a new checksum/secret on the hub Deployment). These fields are ignored, and
+  ## RespectIgnoreDifferences keeps the live values on sync: they are generated once on
+  ## first create and never rotated. (auth_token is already fixed via proxy.secretToken
+  ## in the chart's values.yaml.)
+  ##
+  ## Side effect: the hub no longer restarts automatically when its config changes,
+  ## because checksum/secret is ignored. After changing jupyterhub values, run:
+  ##   kubectl rollout restart deploy/jupyter-hub -n jhub
+  ignoreDifferences:
+    - kind: Secret
+      name: jupyter-hub
+      namespace: jhub
+      jqPathExpressions:
+        - '.data["hub.config.JupyterHub.cookie_secret"]'
+        - '.data["hub.config.CryptKeeper.keys"]'
+    - group: apps
+      kind: Deployment
+      name: jupyter-hub
+      namespace: jhub
+      jsonPointers:
+        - /spec/template/metadata/annotations/checksum~1secret
 
   syncPolicy:
     automated:
@@ -44,6 +61,7 @@ spec:
       - CreateNamespace=true
       - ApplyOutOfSyncOnly=true
       - ServerSideApply=true
+      - RespectIgnoreDifferences=true
     retry:
       limit: 10
       backoff:

@@ -652,11 +652,11 @@ prePuller:
 ingress:
   enabled: true
   hosts:
-    - campaigns.afro.who.int
+    - liberia-hcm.digit.org
   tls:
     - hosts:
-        - campaigns.afro.who.int
-      secretName: campaigns.afro.who.int-tls-certs
+        - liberia-hcm.digit.org
+      secretName: liberia-hcm.digit.org-tls-certs
   annotations: {}
   ingressClassName: nginx
   pathSuffix: hub
