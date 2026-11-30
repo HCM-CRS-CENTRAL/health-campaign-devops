@@ -1329,18 +1329,25 @@ transformer:
 health-attendance:
   image:
     repository: egovio/health-attendance
-    tag: nigeria-go-deep-ekfrazo-8e0f0d4
+    tag: attendance-staff-deenrollment-fix-8b590d8
   initContainers:
     dbMigration:
       image:
         repository: health-attendance-db
-        tag: nigeria-go-deep-ekfrazo-8e0f0d4
+        tag: attendance-staff-deenrollment-fix-8b590d8
   egov-mdms-service-host-key: mdms-v2
   egov-mdms-service-endpoint-key: /mdms-v2/v1/_search
   egov-expense-calculator-billing-period-search-endpoint: health-expense-calculator/billing-config/v1/periods/_search
   egov-muster-roll-search-endpoint: health-muster-roll/v1/_search
-  heap: -Xmx256m -Xms256m
-  memory_limits: 512Mi
+  heap: -Xmx512m -Xms256m
+  memory_limits: 768Mi
+  memory_requests: 512Mi
+  cpu_requests: 200m
+  cpu_limits: 300m
+  hpa:
+    enabled: true
+    minReplicas: 1
+    maxReplicas: 3
   attendance-register-default-limit: '100'
   attendance-register-search-max-limit: '1000'
   central-instance-build: true
