@@ -1037,12 +1037,12 @@ pgr-services:
 stock:
   image:
     repository: egovio/stock
-    tag: sierra-stock-ff36a3b
+    tag: sierra-stock-b9330e7
   initContainers:
     dbMigration:
       image:
         repository: stock-db
-        tag: sierra-stock-ff36a3b
+        tag: sierra-stock-b9330e7
   central-instance-build: true
   central-instance-enabled: true
   central-instance-name: egov

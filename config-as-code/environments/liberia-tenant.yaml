@@ -28,7 +28,7 @@ workbench-ui:
 dashboard-ui:
   image:
     repository: egovio/dashboard-ui
-    tag: HDDF-4931-maps-6b2aba4
+    tag: HDDF-4931-maps-780a6ff
   ingress:
     rateLimitEnabled: 'false'
   custom-js-injection: |
