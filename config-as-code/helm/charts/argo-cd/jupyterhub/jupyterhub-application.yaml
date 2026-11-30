@@ -1,0 +1,52 @@
+## JupyterHub for the CRS central instance, served at https://crs-central-instance.digit.org/jupyter/hub/
+##
+## Values: the chart's own values.yaml, then the `jupyterhub:` block of the env file
+## (merged over the root by the chart's _helpers-names.tpl), then the pinned hub secrets.
+##
+## crs-central-instance-jupyterhub-secrets.yaml pins hub.config.ConfigurableHTTPProxy.auth_token,
+## JupyterHub.cookie_secret and CryptKeeper.keys. The chart otherwise reuses them via lookup(),
+## which always misses under Argo CD's `helm template`, so they would be regenerated on every
+## render (proxy restarts on token change, users get logged out). It is a separate file from
+## crs-central-instance-secrets.yaml on purpose: the chart writes all of .Values into the hub
+## Secret, so passing the shared file would copy every platform secret into the jhub namespace.
+##
+## valueFiles resolve relative to source.path (config-as-code/helm/charts/jupyterhub).
+apiVersion: argoproj.io/v1alpha1
+kind: Application
+metadata:
+  name: jupyterhub
+  namespace: argocd
+spec:
+  project: jupyterhub-project
+
+  source:
+    repoURL: git@github.com:HCM-CRS-CENTRAL/health-campaign-devops.git
+    targetRevision: crs-central-instance
+    path: config-as-code/helm/charts/jupyterhub
+    helm:
+      releaseName: jupyterhub
+      valueFiles:
+        - values.yaml
+        - ../../../environments/crs-central-instance.yaml
+        - secrets://../../../environments/crs-central-instance-jupyterhub-secrets.yaml
+
+  destination:
+    server: https://kubernetes.default.svc
+    namespace: jhub
+
+  syncPolicy:
+    automated:
+      ## prune stays off: the hub's sqlite PVC holds the NativeAuthenticator user
+      ## accounts, so an accidental prune would wipe every signed-up user.
+      prune: false
+      selfHeal: true
+    syncOptions:
+      - CreateNamespace=true
+      - ApplyOutOfSyncOnly=true
+      - ServerSideApply=true
+    retry:
+      limit: 10
+      backoff:
+        duration: 5s
+        factor: 2
+        maxDuration: 3m0s

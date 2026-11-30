@@ -1,0 +1,34 @@
+## AppProject for JupyterHub on the CRS central instance (Azure AKS).
+apiVersion: argoproj.io/v1alpha1
+kind: AppProject
+metadata:
+  name: jupyterhub-project
+  namespace: argocd
+spec:
+  description: JupyterHub for the CRS central instance (Azure AKS)
+  sourceRepos:
+    - git@github.com:HCM-CRS-CENTRAL/health-campaign-devops.git
+
+  ## The chart pins every resource to .Values.namespace (jhub), not the
+  ## Application's destination namespace.
+  destinations:
+    - namespace: jhub
+      server: https://kubernetes.default.svc
+
+  ## Cluster-scoped objects the chart renders:
+  ##   Namespace                       CreateNamespace=true
+  ##   ClusterRole/ClusterRoleBinding  user-scheduler (scheduling.userScheduler.enabled)
+  ##   PriorityClass                   only if scheduling.podPriority / userPlaceholder priority is enabled
+  clusterResourceWhitelist:
+    - group: ''
+      kind: Namespace
+    - group: rbac.authorization.k8s.io
+      kind: ClusterRole
+    - group: rbac.authorization.k8s.io
+      kind: ClusterRoleBinding
+    - group: scheduling.k8s.io
+      kind: PriorityClass
+
+  namespaceResourceWhitelist:
+    - group: '*'
+      kind: '*'
