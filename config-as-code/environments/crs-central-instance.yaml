@@ -1053,10 +1053,10 @@ project-factory:
     dbMigration:
       image:
         repository: project-factory-db
-        tag: master-ekfrazo-f48806c
+        tag: master-ekfrazo-1-1937e69
   image:
     repository: egovio/project-factory
-    tag: master-ekfrazo-f48806c
+    tag: master-ekfrazo-1-1937e69
   groupId: egov-project-factory
   ingress:
     name: egov-project-factory
@@ -1113,6 +1113,8 @@ project-factory:
   userIndividualSearchBatchSize: '150'
   userIndividualConsistencyMaxPollAttempts: '10'
   userWorkerCreateBatchLag: '7'
+  kafkaConsumerHeartbeatIntervalMs: '10000'
+  kafkaConsumerRebalanceTimeoutMs: '600000'
   serverTimezone: UTC
   attendanceAttendeeSearchPageSize: '100'
   attendanceStaffSearchPageSize: '100'
