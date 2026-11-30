@@ -486,6 +486,10 @@ env: |
       value: {{ .Values.latLongSubstrings | default "HCM_ADMIN_CONSOLE_FACILITY_LATITUDE_OPTIONAL_MICROPLAN,HCM_ADMIN_CONSOLE_FACILITY_LONGITUDE_OPTIONAL_MICROPLAN,HCM_ADMIN_CONSOLE_TARGET_LAT_OPT,HCM_ADMIN_CONSOLE_TARGET_LONG_OPT" }}
     - name: KAFKA_CONSUMER_MAX_BYTES_PER_PARTITION
       value: {{ .Values.kafkaConsumerMaxBytesPerPartition | default "5242880" | quote }}
+    - name: KAFKA_CONSUMER_HEARTBEAT_INTERVAL_MS
+      value: {{ .Values.kafkaConsumerHeartbeatIntervalMs | default "10000" | quote }}
+    - name: KAFKA_CONSUMER_REBALANCE_TIMEOUT_MS
+      value: {{ .Values.kafkaConsumerRebalanceTimeoutMs | default "600000" | quote }}
     - name: KAFKA_PRODUCER_COMPRESSION_ENABLED
       value: {{ .Values.kafkaProducerCompressionEnabled | default "true" | quote }}
     - name: DB_SSL
