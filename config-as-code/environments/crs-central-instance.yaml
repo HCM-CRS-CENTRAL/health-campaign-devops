@@ -1024,12 +1024,12 @@ referralmanagement:
 pgr-services:
   image:
     repository: egovio/pgr-services
-    tag: master-1ffeec1
+    tag: sierra-pgr-services-b2c2bdf
   initContainers:
     dbMigration:
       image:
         repository: pgr-services-db
-        tag: master-1ffeec1
+        tag: sierra-pgr-services-b2c2bdf
   central-instance-build: true
   central-instance-enabled: true
   central-instance-name: egov
