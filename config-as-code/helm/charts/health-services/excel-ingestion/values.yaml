@@ -221,3 +221,5 @@ env: |
     value: {{ index .Values "excel-ingestion-generation-init-max-attempts" | default "3" | quote }}
   - name: EXCEL_INGESTION_LISTENER_WATCHDOG_INTERVAL_MS
     value: {{ index .Values "excel-ingestion-listener-watchdog-interval-ms" | default "60000" | quote }}
+  - name: WAIT_TIME_OF_EACH_ATTEMPT_MS
+    value: {{ index .Values "wait-time-of-each-attempt-ms" | default "5000" | quote }}

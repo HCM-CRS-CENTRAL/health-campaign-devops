@@ -1053,10 +1053,10 @@ project-factory:
     dbMigration:
       image:
         repository: project-factory-db
-        tag: master-32ff216
+        tag: master-ekfrazo-f48806c
   image:
     repository: egovio/project-factory
-    tag: master-32ff216
+    tag: master-ekfrazo-f48806c
   groupId: egov-project-factory
   ingress:
     name: egov-project-factory
@@ -1101,9 +1101,18 @@ project-factory:
   campaignMarkFailedTopic: hcm-campaign-mark-failed
   userMainBoundary: LIBERIA
   userMainBoundaryType: Country
-  maxResourceCreationAttempts: '50'
-  waitTimeOfEachAttemptMs: '20000'
-  retryTillResourceCreationCompletes: '5'
+  maxResourceCreationAttempts: '200'
+  waitTimeOfEachAttemptMs: '5000'
+  retryTillResourceCreationCompletes: '50'
+  mappingKafkaBatchSize: '300'
+  mappingBulkCreateChunkSize: '150'
+  projectBulkCreateChunkSize: '100'
+  projectBulkCreateConcurrency: '3'
+  projectCreatePaceDelayMs: '100'
+  projectConfirmRetries: '45'
+  userIndividualSearchBatchSize: '150'
+  userIndividualConsistencyMaxPollAttempts: '10'
+  userWorkerCreateBatchLag: '7'
   serverTimezone: UTC
   attendanceAttendeeSearchPageSize: '100'
   attendanceStaffSearchPageSize: '100'
@@ -1214,10 +1223,10 @@ excel-ingestion:
     dbMigration:
       image:
         repository: excel-ingestion-db
-        tag: master-d673cfa
+        tag: master-ekfrazo-32cf9ce
   image:
     repository: egovio/excel-ingestion
-    tag: master-d673cfa
+    tag: master-ekfrazo-32cf9ce
   group-id: egov-excel-ingestion
   excel-row-limit: '20000'
   egov-mdms-service-host-key: mdms-v2
@@ -1233,6 +1242,7 @@ excel-ingestion:
   excel-ingestion-sheet-data-delete-topic: delete-sheet-data-temp
   excel-ingestion-processing-result-topic: hcm-processing-result
   heap: -Xmx5000m -Xms256m
+  wait-time-of-each-attempt-ms: "20000"
   memory_limits: 6Gi
   central-instance-build: true
   central-instance-enabled: true
@@ -1331,6 +1341,8 @@ health-attendance:
   egov-muster-roll-search-endpoint: health-muster-roll/v1/_search
   heap: -Xmx256m -Xms256m
   memory_limits: 512Mi
+  attendance-register-default-limit: '100'
+  attendance-register-search-max-limit: '1000'
   central-instance-build: true
   central-instance-enabled: true
   central-instance-name: egov
