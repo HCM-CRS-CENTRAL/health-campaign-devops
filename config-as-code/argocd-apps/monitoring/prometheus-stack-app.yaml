@@ -37,7 +37,7 @@ spec:
                     requests:
                       storage: 30Gi
             externalLabels:
-              cluster: afrohcm-t-euw
+              cluster: crs-central-instance
             additionalScrapeConfigs:
               - job_name: 'nginx-ingress-metrics'
                 static_configs:
@@ -48,9 +48,9 @@ spec:
                   module: [ http_2xx ]
                 static_configs:
                   - targets:
-                      - https://campaigns.afro.who.int/jupyter/hub/
-                      - https://campaigns.afro.who.int/kibana-upgrade/
-                      - https://campaigns.afro.who.int/pgadmin/
+                      - https://crs-central-instance.digit.org/jupyter/hub/
+                      - https://crs-central-instance.digit.org/kibana-upgrade/
+                      - https://crs-central-instance.digit.org/pgadmin/
                 relabel_configs:
                   - source_labels: [ __address__ ]
                     target_label: __param_target

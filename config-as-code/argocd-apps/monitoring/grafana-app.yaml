@@ -25,14 +25,14 @@ spec:
             kubernetes.io/ingress.class: nginx
             cert-manager.io/cluster-issuer: letsencrypt-prod
           hosts:
-            - campaigns.afro.who.int
+            - crs-central-instance.digit.org
           path: /grafana
           tls:
-            - secretName: campaigns-afro-who-int-tls
+            - secretName: crs-central-instance.digit.org-tls
               hosts:
-                - campaigns.afro.who.int
+                - crs-central-instance.digit.org
         env:
-          GF_SERVER_ROOT_URL: https://campaigns.afro.who.int/grafana
+          GF_SERVER_ROOT_URL: https://crs-central-instance.digit.org/grafana
           GF_SERVER_SERVE_FROM_SUB_PATH: "true"
         datasources:
           datasources.yaml:

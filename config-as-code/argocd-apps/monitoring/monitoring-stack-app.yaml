@@ -8,8 +8,8 @@ metadata:
 spec:
   project: default
   source:
-    repoURL: git@github.com:HCM-WHO-AFRO/health-campaign-devops.git
-    targetRevision: azure-install-who-test
+    repoURL: git@github.com:HCM-CRS-CENTRAL/health-campaign-devops.git
+    targetRevision: crs-central-instance
     path: config-as-code/argocd-apps/monitoring
   destination:
     server: https://kubernetes.default.svc
