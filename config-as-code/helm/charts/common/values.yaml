@@ -6,6 +6,8 @@ global:
 
 namespace: egov
 replicas: 1
+hpa:
+  enabled: false
 httpPort: 8080
 appType: ""
 

@@ -185,11 +185,13 @@ inbox:
   image:
     repository: egovio/inbox
     tag: master-d673cfa
-  replicas: 1
+  replicas: 2
   hpa:
     enabled: true
-    minReplicas: 1
-    maxReplicas: 3
+    minReplicas: 2
+    maxReplicas: 5
+    cpuTargetPercentage: 70
+    memoryTargetPercentage: 80
   cpu_requests: 200m
   memory_requests: 512Mi
   cpu_limits: 300m
@@ -244,6 +246,7 @@ egov-filestore:
   central-instance-enabled: false
 
 egov-idgen:
+  memory_requests: 384Mi
   image:
     repository: egovio/egov-idgen
     tag: base-docker-upgrade-f2da0a7
@@ -259,7 +262,7 @@ egov-idgen:
   hpa:
     enabled: true
     minReplicas: 3
-    maxReplicas: 4
+    maxReplicas: 5
     cpuTargetPercentage: 70
     memoryTargetPercentage: 80
   heap: -Xmx512m -Xms256m
@@ -269,6 +272,14 @@ egov-idgen:
   central-instance-name: egov
 
 beneficiary-idgen:
+  memory_requests: 768Mi
+  hpa:
+    enabled: true
+    minReplicas: 3
+    maxReplicas: 5
+    cpuTargetPercentage: 70
+    memoryTargetPercentage: 80
+  replicas: 3
   initContainers:
     dbMigration:
       image:
@@ -287,6 +298,9 @@ beneficiary-idgen:
 
 
 household:
+  memory_requests: 1Gi
+  cpu_requests: 300m
+  replicas: 3
   image:
     repository: egovio/household
     tag: master-1ffeec1
@@ -297,17 +311,18 @@ household:
         tag: master-1ffeec1
   hpa:
     enabled: true
-    minReplicas: 1
-    maxReplicas: 3
+    minReplicas: 3
+    maxReplicas: 5
     cpuTargetPercentage: 70
     memoryTargetPercentage: 80
   central-instance-build: true
   central-instance-enabled: true
   central-instance-name: egov
-  cpu_limits: 300m
-  memory_limits: 512Mi
+  cpu_limits: 400m
+  memory_limits: 1.5Gi
 
 service-request:
+  memory_requests: 384Mi
   image:
     repository: egovio/service-request
     tag: master-1ffeec1
@@ -321,6 +336,7 @@ service-request:
   central-instance-name: egov
 
 egov-notification-sms:
+  memory_requests: 384Mi
   image:
     repository: egovio/egov-notification-sms
     tag: DIGIT-2.9-LTS-07f47790b8-7
@@ -374,10 +390,10 @@ egov-user:
   egov-user-session-last.contact-interval-seconds: '60'
   egov-user-session-inactivity-period-days: '29'
   bulk-bcrypt-threads: '3'
-  replicas: 2
+  replicas: 3
   hpa:
     enabled: true
-    minReplicas: 2
+    minReplicas: 3
     maxReplicas: 5
     cpuTargetPercentage: 70
     memoryTargetPercentage: 80
@@ -388,8 +404,8 @@ egov-user:
   central-instance-name: egov
   server-tomcat-max-threads: '200'
   spring-datasource-tomcat-max-active: '30'
-  cpu_limits: 4000m
-  cpu_requests: 1000m
+  cpu_limits: 1000m
+  cpu_requests: 300m
   memory_requests: 768Mi
 
 chatbot:
@@ -411,6 +427,7 @@ chatbot:
   user-service-chatbot-citizen-passwrord: "123456"
 
 egov-malware-detection:
+  memory_requests: 576Mi
   image:
     repository: egovio/egov-malware-detection
     tag: master-malware-fix-77a437a
@@ -471,6 +488,7 @@ airflow-trigger-service:
 
 
 audit-service:
+  memory_requests: 384Mi
   image:
     repository: egovio/audit-service
     tag: master-1e8d2bb
@@ -506,6 +524,8 @@ egov-mdms-service:
   java-args: -Dspring.profiles.active=monitoring
 
 egov-indexer:
+  memory_requests: 576Mi
+  replicas: 3
   image:
     repository: egovio/egov-indexer
     tag: base-docker-upgrade-f2da0a7
@@ -517,8 +537,8 @@ egov-indexer:
   memory_limits: 768Mi
   hpa:
     enabled: true
-    minReplicas: 1
-    maxReplicas: 3
+    minReplicas: 3
+    maxReplicas: 6
     cpuTargetPercentage: 70
     memoryTargetPercentage: 80
   initContainers:
@@ -541,11 +561,11 @@ egov-persister:
     gitSync:
       repo: git@github.com:HCM-CRS-CENTRAL/health-campaign-config
       branch: crs-central-instance
-  replicas: 3
+  replicas: 4
   hpa:
     enabled: true
-    minReplicas: 3
-    maxReplicas: 5
+    minReplicas: 4
+    maxReplicas: 6
     cpuTargetPercentage: 70
     memoryTargetPercentage: 80
   heap: -Xmx512m -Xms512m
@@ -622,6 +642,7 @@ report:
   report-locationsfile-path: "file:///work-dir/health-campaign-config/reports/reportFileLocationsv1.txt"
 
 pdf-service:
+  memory_requests: 384Mi
   image:
     repository: egovio/pdf-service
     tag: central-instance-pdf-fix-9d89518
@@ -665,7 +686,7 @@ gateway:
   image:
     repository: egovio/gateway
     tag: gatewat-rate-limit-per-route-7713c5c
-  replicas: 2
+  replicas: 3
   custom-filter-property: 'false'
   tracing-enabled: 'true'
   heap: -Xms768m -Xmx768m
@@ -673,7 +694,7 @@ gateway:
   memory_requests: 768Mi
   hpa:
     enabled: true
-    minReplicas: 1
+    minReplicas: 3
     maxReplicas: 5
     cpuTargetPercentage: 70
     memoryTargetPercentage: 80
@@ -766,6 +787,14 @@ finance-collections-voucher-consumer:
 
 
 egov-workflow-v2:
+  memory_requests: 384Mi
+  hpa:
+    enabled: true
+    minReplicas: 2
+    maxReplicas: 5
+    cpuTargetPercentage: 70
+    memoryTargetPercentage: 80
+  replicas: 2
   image:
     repository: egovio/egov-workflow-v2
     tag: central-instance-28a606e
@@ -785,6 +814,12 @@ egov-workflow-v2:
   central-instance-name: egov
 
 egov-hrms:
+  hpa:
+    enabled: true
+    minReplicas: 2
+    maxReplicas: 5
+    cpuTargetPercentage: 70
+    memoryTargetPercentage: 80
   image:
     repository: egovio/egov-hrms
     tag: customize-2.1-hrms-88d374c
@@ -798,7 +833,7 @@ egov-hrms:
   parent-level-tenant-id: liberia
   egov-hrms-mobile-number-min-length: '8'
   egov-hrms-mobile-number-max-length: '11'
-  replicas: 4
+  replicas: 2
   heap: -Xmx512m -Xms256m
   memory_limits: 1Gi
   memory_requests: 768Mi
@@ -831,15 +866,16 @@ mdms-v2:
     memoryTargetPercentage: 80
   heap: -Xmx768m -Xms512m
   memory_limits: 1.5Gi
-  memory_requests: 512Mi
-  cpu_limits: 1000m
-  cpu_requests: 500m
+  memory_requests: 1024Mi
+  cpu_limits: 300m
+  cpu_requests: 200m
   central-instance-build: true
   central-instance-enabled: true
   central-instance-name: egov
 
 
 egov-otp:
+  memory_requests: 384Mi
   image:
     repository: egovio/egov-otp
     tag: central-instance-28a606e
@@ -864,6 +900,13 @@ egov-weekly-impact-notifier:
   schedule: "30 07 * * *"
 
 egov-enc-service:
+  memory_requests: 384Mi
+  hpa:
+    enabled: true
+    minReplicas: 2
+    maxReplicas: 5
+    cpuTargetPercentage: 70
+    memoryTargetPercentage: 80
   image:
     repository: egovio/egov-enc-service
     tag: central-instance-12bfc75
@@ -874,13 +917,14 @@ egov-enc-service:
         tag: central-instance-12bfc75
   extraEnv:
     jaeger: ''
-  replicas: 1
+  replicas: 2
   heap: -Xmx512m -Xms256m
   memory_limits: 512Mi
   central-instance-build: true
   central-instance-name: egov
 
 egov-accesscontrol:
+  memory_requests: 384Mi
   image:
     repository: egovio/egov-accesscontrol
     tag: sqli-fix-egov-accesscontrol-base-docker-upgrade-f2da0a7-8c7b52b
@@ -901,6 +945,12 @@ egov-accesscontrol:
 # <<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<< Health Services
 
 facility:
+  hpa:
+    enabled: true
+    minReplicas: 3
+    maxReplicas: 5
+    cpuTargetPercentage: 70
+    memoryTargetPercentage: 80
   image:
     repository: egovio/facility
     tag: facility-search-limit-fix-554bc07
@@ -911,15 +961,23 @@ facility:
         tag: facility-search-limit-fix-554bc07
   replicas: 3
   heap: -Xmx512m -Xms384m
-  memory_limits: 512Mi
+  memory_limits: 768Mi
   central-instance-build: true
   central-instance-enabled: true
   central-instance-name: egov
-  cpu_limits: 500m
-  cpu_requests: 100m
-  memory_requests: 256Mi
+  cpu_limits: 300m
+  cpu_requests: 200m
+  memory_requests: 512Mi
 
 project:
+  cpu_limits: 400m
+  cpu_requests: 300m
+  hpa:
+    enabled: true
+    minReplicas: 3
+    maxReplicas: 5
+    cpuTargetPercentage: 70
+    memoryTargetPercentage: 80
   image:
     repository: egovio/project
     tag: customize-nigeria-go-deep-2-project-bb6bfd6
@@ -930,13 +988,13 @@ project:
         tag: customize-nigeria-go-deep-2-project-bb6bfd6
   replicas: 3
   heap: -Xmx768m -Xms512m
-  memory_limits: 1Gi
+  memory_limits: 1.5Gi
   central-instance-build: true
   central-instance-enabled: true
   central-instance-name: egov
   server-tomcat-max-threads: '200'
   spring-datasource-tomcat-max-active: '30'
-  memory_requests: 256Mi
+  memory_requests: 1.25Gi
 
 
 individual:
@@ -952,21 +1010,28 @@ individual:
   hpa:
     enabled: true
     minReplicas: 3
-    maxReplicas: 4
+    maxReplicas: 5
     cpuTargetPercentage: 70
     memoryTargetPercentage: 80
   heap: -Xmx512m -Xms256m
-  memory_limits: 1Gi
-  cpu_limits: 1000m
+  memory_limits: 1.5Gi
+  cpu_limits: 400m
   central-instance-build: true
   central-instance-enabled: true
   central-instance-name: egov
   server-tomcat-max-threads: '200'
   spring-datasource-tomcat-max-active: '30'
-  cpu_requests: 200m
-  memory_requests: 768Mi
+  cpu_requests: 300m
+  memory_requests: 1Gi
 
 product:
+  memory_requests: 384Mi
+  hpa:
+    enabled: true
+    minReplicas: 2
+    maxReplicas: 5
+    cpuTargetPercentage: 70
+    memoryTargetPercentage: 80
   image:
     repository: egovio/product
     tag: summaryreportodwnloadfeature-ekfrazo-385fdfe
@@ -975,7 +1040,7 @@ product:
       image:
         repository: product-db
         tag: summaryreportodwnloadfeature-ekfrazo-385fdfe
-  replicas: 1
+  replicas: 2
   heap: -Xmx512m -Xms256m
   memory_limits: 512Mi
   central-instance-build: true
@@ -984,6 +1049,16 @@ product:
 
 
 referralmanagement:
+  cpu_limits: 400m
+  memory_requests: 1.75Gi
+  cpu_requests: 300m
+  hpa:
+    enabled: true
+    minReplicas: 2
+    maxReplicas: 5
+    cpuTargetPercentage: 70
+    memoryTargetPercentage: 80
+  replicas: 2
   image:
     repository: egovio/referralmanagement
     tag: master-impel-ref-cca889b
@@ -1013,7 +1088,7 @@ referralmanagement:
   egov-wardfilegen-ward-pool-size: '8'
   egov-wardfilegen-file-pool-size: '32'
   heap: -Xmx512m -Xms512m
-  memory_limits: 1024Mi
+  memory_limits: 2Gi
   central-instance-build: true
   central-instance-enabled: true
   central-instance-name: egov
@@ -1022,6 +1097,7 @@ referralmanagement:
 
 
 pgr-services:
+  memory_requests: 384Mi
   image:
     repository: egovio/pgr-services
     tag: sierra-pgr-services-b2c2bdf
@@ -1035,6 +1111,17 @@ pgr-services:
   central-instance-name: egov
 
 stock:
+  memory_limits: 1Gi
+  cpu_limits: 300m
+  memory_requests: 768Mi
+  cpu_requests: 200m
+  hpa:
+    enabled: true
+    minReplicas: 2
+    maxReplicas: 5
+    cpuTargetPercentage: 70
+    memoryTargetPercentage: 80
+  replicas: 2
   image:
     repository: egovio/stock
     tag: sierra-stock-b9330e7
@@ -1185,6 +1272,8 @@ plan-service:
   memory_limits: 1740Mi
 
 census-service:
+  memory_requests: 384Mi
+  replicas: 0
   initContainers:
     dbMigration:
       image:
@@ -1255,6 +1344,14 @@ excel-ingestion:
   memory_requests: 768Mi
 
 worker-registry:
+  memory_limits: 512Mi
+  cpu_limits: 300m
+  hpa:
+    enabled: true
+    minReplicas: 1
+    maxReplicas: 3
+    cpuTargetPercentage: 70
+    memoryTargetPercentage: 80
   image:
     repository: egovio/worker-registry
     tag: nigeria-go-deep-2-f07cd4f
@@ -1263,7 +1360,7 @@ worker-registry:
       image:
         repository: worker-registry-db
         tag: nigeria-go-deep-2-f07cd4f
-  replicas: 2
+  replicas: 1
   heap: -Xmx512m -Xms256m
   memory_requests: 368Mi
   cpu_requests: 200m
@@ -1329,6 +1426,7 @@ transformer:
   spring-kafka-consumer-max-poll-records: 20
 
 health-attendance:
+  replicas: 2
   image:
     repository: egovio/health-attendance
     tag: attendance-staff-deenrollment-fix-8b590d8
@@ -1348,8 +1446,10 @@ health-attendance:
   cpu_limits: 300m
   hpa:
     enabled: true
-    minReplicas: 1
-    maxReplicas: 3
+    minReplicas: 2
+    maxReplicas: 5
+    cpuTargetPercentage: 70
+    memoryTargetPercentage: 80
   attendance-register-default-limit: '100'
   attendance-register-search-max-limit: '1000'
   central-instance-build: true
@@ -1357,6 +1457,7 @@ health-attendance:
   central-instance-name: egov
 
 health-expense:
+  memory_requests: 384Mi
   image:
     repository: egovio/health-expense
     tag: nigeria-go-deep-ekfrazo-e8a113c
@@ -1378,6 +1479,7 @@ health-expense:
   central-instance-name: egov
 
 health-muster-roll:
+  memory_requests: 384Mi
   image:
     repository: egovio/health-muster-roll
     tag: master-cdc5957
@@ -1449,6 +1551,7 @@ dss-dashboard:
   central-instance-enabled: true
 
 egov-notification-mail:
+  memory_requests: 384Mi
   image:
     repository: egovio/egov-notification-mail
     tag: base-docker-upgrade-f2da0a7
@@ -1457,6 +1560,7 @@ egov-notification-mail:
   central-instance-name: egov
 
 egov-url-shortening:
+  memory_requests: 384Mi
   image:
     repository: egovio/egov-url-shortening
     tag: base-docker-upgrade-f2da0a7
@@ -1483,6 +1587,7 @@ egov-user-event:
         tag: user-bulk-upgrade-960226f
 
 error-handler:
+  memory_requests: 384Mi
   image:
     repository: egovio/error-handler
     tag: master-impel-dump-dd15d3a
@@ -1491,6 +1596,7 @@ error-handler:
   central-instance-name: egov
 
 user-otp:
+  memory_requests: 384Mi
   image:
     repository: egovio/user-otp
     tag: base-docker-upgrade-f2da0a7
@@ -1830,6 +1936,7 @@ loki:
       retention_period: 168h  # 7 days
 
 internal-gateway-scg:
+  memory_requests: 384Mi
   image:
     repository: egovio/internal-gateway-scg
     tag: 2.9-LTS-internal-gateway-c1856da

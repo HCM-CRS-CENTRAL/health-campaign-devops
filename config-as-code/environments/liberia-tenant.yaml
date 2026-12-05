@@ -16,6 +16,10 @@ service:
 disableAnnotationTimestamp: true
 
 workbench-ui:
+  memory_limits: 128Mi
+  cpu_limits: 100m
+  cpu_requests: 10m
+  memory_requests: 32Mi
   image:
     repository: egovio/workbench-ui
     tag: borno-ProdUat_Build-v1-adc912a
@@ -26,6 +30,9 @@ workbench-ui:
   namespace: liberia
 
 dashboard-ui:
+  cpu_limits: 100m
+  cpu_requests: 10m
+  memory_requests: 100Mi
   image:
     repository: egovio/dashboard-ui
     tag: HDDF-4931-maps-780a6ff
@@ -38,7 +45,7 @@ dashboard-ui:
       <script src=https://central-instance-assets.s3.af-south-1.amazonaws.com/liberia/liberia_itn_dashboard_gtm_ga4.json type=text/javascript></script>
       ';"
   heap: -Xmx512m -Xms512m
-  memory_limits: 1024Mi
+  memory_limits: 200Mi
   namespace: liberia
   
 microplan-ui:
@@ -70,6 +77,10 @@ core-ui:
       ';" 
 
 digit-ui:
+  memory_limits: 128Mi
+  cpu_limits: 100m
+  cpu_requests: 10m
+  memory_requests: 32Mi
   image:
     repository: egovio/digit-ui
     tag: health-dashboard-digit-ui-8a3b8bbd1b-850
@@ -81,6 +92,10 @@ digit-ui:
   namespace: liberia
 
 payments-ui:
+  memory_limits: 128Mi
+  cpu_limits: 100m
+  cpu_requests: 10m
+  memory_requests: 32Mi
   image:
     repository: egovio/payments-ui
     tag: HDDF-5439-v2-8e90759
@@ -194,11 +209,13 @@ transformer:
   transformer-consumer-side-effect-enabled: 'false'
   hcm-bednets-required-calculate: 'true'
   project-factory-host: project-factory
-  replicas: 2
+  replicas: 3
   hpa:
-    enabled: false
-    minReplicas: 2
+    enabled: true
+    minReplicas: 3
     maxReplicas: 5
+    cpuTargetPercentage: 70
+    memoryTargetPercentage: 80
   heap: -Xmx768m -Xms512m
   memory_limits: 1.5Gi
   memory_requests: 1Gi
@@ -211,6 +228,7 @@ transformer:
 
 
 health-expense-calculator:
+  memory_requests: 384Mi
   egov-localization-locale-code: en_LIBERIA
   report-localization-locale-code: en_LIBERIA
   initContainers:
@@ -223,7 +241,6 @@ health-expense-calculator:
     tag: nigeria-go-deep-3fa1c21
   spring-kafka-consumer-group-id: liberia-health-expense-calculator
   ingress:
-    name: liberia-expense-calculator
     namespace: egov
   egov-mdms-service-endpoint-key: /mdms-v2/v1/_search
   report-header-title: Health Campaign Payment Report
