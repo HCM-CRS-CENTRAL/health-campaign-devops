@@ -359,8 +359,8 @@ egov-user:
   otp-validation: 'true'
   citizen-otp-enabled: 'true'
   employee-otp-enabled: 'false'
-  access-token-validity: 22000
-  refresh-token-validity: 24160
+  access-token-validity: 129600
+  refresh-token-validity: 136800
   default-password-expiry: 90
   mobile-number-validation: 'false'
   roles-state-level: 'true'
