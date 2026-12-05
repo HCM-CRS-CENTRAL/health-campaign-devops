@@ -21,11 +21,12 @@ spec:
       {{- include "common.labels" . | nindent 6 }}
 {{- end }}
 {{- $persistence := .Values.persistence | default dict -}}
-{{- if and (not (hasKey $persistence "enabled")) (eq (.Values.replicas | int) 1) }}
+{{- if not $persistence.enabled }}
   strategy:
-    rollingUpdate:
-      maxUnavailable: 0
+    {{- toYaml .Values.rollout.strategy | nindent 4 }}
 {{- end }}
+  minReadySeconds: {{ .Values.rollout.minReadySeconds }}
+  progressDeadlineSeconds: {{ .Values.rollout.progressDeadlineSeconds }}
   replicas: {{ .Values.replicas }}
   template:
     metadata:
@@ -139,6 +140,10 @@ spec:
           {{- tpl  .Values.healthChecks.readinessProbe . | nindent 12 }}
           livenessProbe:
           {{- tpl  .Values.healthChecks.livenessProbe . | nindent 12 }}
+          {{- if .Values.healthChecks.startupProbe }}
+          startupProbe:
+          {{- tpl  .Values.healthChecks.startupProbe . | nindent 12 }}
+          {{- end }}
        {{- end }}
         {{- if .Values.lifecycle }}
           lifecycle:
@@ -181,4 +186,23 @@ spec:
       tolerations:
 {{ toYaml . | indent 8 }}
     {{- end }}
+{{- if .Values.pdb.enabled }}
+---
+apiVersion: policy/v1
+kind: PodDisruptionBudget
+metadata:
+  name: {{ template "common.name" . }}-pdb
+  {{- if .Values.global.namespace }}
+  namespace: {{ .Values.global.namespace }}
+  {{- else }}
+  namespace: {{ .Values.namespace }}
+  {{- end }}
+  labels:
+{{- include "common.labels" . | nindent 4 }}
+spec:
+  maxUnavailable: {{ .Values.pdb.maxUnavailable }}
+  selector:
+    matchLabels:
+      {{- include "common.labels" . | nindent 6 }}
+{{- end }}
 {{- end -}}

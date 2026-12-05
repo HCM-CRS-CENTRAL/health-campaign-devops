@@ -8,6 +8,17 @@ namespace: egov
 replicas: 1
 hpa:
   enabled: false
+rollout:
+  strategy:
+    type: RollingUpdate
+    rollingUpdate:
+      maxSurge: 1
+      maxUnavailable: 0
+  minReadySeconds: 30
+  progressDeadlineSeconds: 900
+pdb:
+  enabled: true
+  maxUnavailable: 1
 httpPort: 8080
 appType: ""
 
@@ -135,6 +146,15 @@ healthChecks:
         periodSeconds: 30
         successThreshold: 1
         failureThreshold: 5        
+    startupProbe: |
+        httpGet:
+            path: "{{ .Values.healthChecks.livenessProbePath }}"
+            port: {{ .Values.httpPort }}
+        initialDelaySeconds: 30
+        timeoutSeconds: 5
+        periodSeconds: 10
+        successThreshold: 1
+        failureThreshold: 27
 
 lifecycle:
     preStop:

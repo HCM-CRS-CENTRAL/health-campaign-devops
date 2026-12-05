@@ -219,7 +219,7 @@ transformer:
   heap: -Xmx768m -Xms512m
   memory_limits: 1.5Gi
   memory_requests: 1Gi
-  cpu_limits: 300m
+  cpu_limits: 1000m
   cpu_requests: 200m
   namespace: liberia
   server-tomcat-max-threads: '200'
@@ -228,6 +228,7 @@ transformer:
 
 
 health-expense-calculator:
+  cpu_limits: 1000m
   memory_requests: 384Mi
   egov-localization-locale-code: en_LIBERIA
   report-localization-locale-code: en_LIBERIA
