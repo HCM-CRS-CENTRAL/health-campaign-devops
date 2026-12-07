@@ -337,6 +337,13 @@ service-request:
   central-instance-build: true
   central-instance-enabled: true
   central-instance-name: egov
+  replicas: 1
+  hpa:
+    enabled: true
+    minReplicas: 1
+    maxReplicas: 3
+    cpuTargetPercentage: 70
+    memoryTargetPercentage: 80
 
 egov-notification-sms:
   cpu_limits: 1000m
@@ -510,6 +517,13 @@ audit-service:
       branch: crs-central-instance
   central-instance-build: true
   central-instance-enabled: true
+  replicas: 1
+  hpa:
+    enabled: true
+    minReplicas: 1
+    maxReplicas: 3
+    cpuTargetPercentage: 70
+    memoryTargetPercentage: 80
 
 egov-pg-service:
   axis: true
@@ -664,6 +678,13 @@ pdf-service:
       branch: crs-central-instance
   data-config-urls: file:///work-dir/health-campaign-config/pdf-service/data-config/health-bill-payment.json
   format-config-urls: file:///work-dir/health-campaign-config/pdf-service/format-config/health-bill-payment.json
+  replicas: 1
+  hpa:
+    enabled: true
+    minReplicas: 1
+    maxReplicas: 3
+    cpuTargetPercentage: 70
+    memoryTargetPercentage: 80
 
 # >>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>
 
@@ -905,6 +926,13 @@ egov-otp:
   central-instance-build: true
   central-instance-enabled: true
   central-instance-name: egov
+  replicas: 1
+  hpa:
+    enabled: true
+    minReplicas: 1
+    maxReplicas: 3
+    cpuTargetPercentage: 70
+    memoryTargetPercentage: 80
 
 
 egov-weekly-impact-notifier:
@@ -1128,6 +1156,13 @@ pgr-services:
   central-instance-build: true
   central-instance-enabled: true
   central-instance-name: egov
+  replicas: 1
+  hpa:
+    enabled: true
+    minReplicas: 1
+    maxReplicas: 3
+    cpuTargetPercentage: 70
+    memoryTargetPercentage: 80
 
 stock:
   memory_limits: 1Gi
@@ -1235,7 +1270,7 @@ project-factory:
     - |
       sed -i 's/--max-old-space-size=3072/--max-old-space-size=2048/g' package.json
       yarn prod
-  replicas: 4
+  replicas: 2
   heap: -Xmx2048m -Xms512m
   memory_limits: 2.5Gi
   memory_requests: 1500Mi
@@ -1245,6 +1280,12 @@ project-factory:
   central-instance-enabled: true
   namespace: egov
   tenantIdPattern: (liberia)-
+  hpa:
+    enabled: true
+    minReplicas: 2
+    maxReplicas: 5
+    cpuTargetPercentage: 70
+    memoryTargetPercentage: 80
 
 boundary-management:
   image:
@@ -1270,6 +1311,13 @@ boundary-management:
   memory_limits: 3Gi
   cpu_requests: 100m
   memory_requests: 256Mi
+  replicas: 1
+  hpa:
+    enabled: true
+    minReplicas: 1
+    maxReplicas: 3
+    cpuTargetPercentage: 70
+    memoryTargetPercentage: 80
 
 plan-service:
   image:
@@ -1362,6 +1410,13 @@ excel-ingestion:
   cpu_limits: 2000m
   cpu_requests: 500m
   memory_requests: 768Mi
+  replicas: 1
+  hpa:
+    enabled: true
+    minReplicas: 1
+    maxReplicas: 3
+    cpuTargetPercentage: 70
+    memoryTargetPercentage: 80
 
 worker-registry:
   memory_limits: 512Mi
@@ -1398,7 +1453,7 @@ health-notification-service:
       image:
         repository: health-notification-service-db
         tag: health-notification-service-b83cc15
-  replicas: 1
+  replicas: 2
   heap: -Xmx256m -Xms256m
   memory_limits: 512Mi
   memory_requests: 256Mi
@@ -1408,6 +1463,12 @@ health-notification-service:
   central-instance-enabled: true
   central-instance-name: egov
   namespace: egov
+  hpa:
+    enabled: true
+    minReplicas: 1
+    maxReplicas: 3
+    cpuTargetPercentage: 70
+    memoryTargetPercentage: 80
 
 egov-notification-push:
   image:
@@ -1498,6 +1559,13 @@ health-expense:
   central-instance-build: true
   central-instance-enabled: true
   central-instance-name: egov
+  replicas: 1
+  hpa:
+    enabled: true
+    minReplicas: 1
+    maxReplicas: 3
+    cpuTargetPercentage: 70
+    memoryTargetPercentage: 80
 
 health-muster-roll:
   cpu_limits: 1000m
@@ -1535,6 +1603,13 @@ health-muster-roll:
   central-instance-build: true
   central-instance-enabled: true
   central-instance-name: egov
+  replicas: 1
+  hpa:
+    enabled: true
+    minReplicas: 1
+    maxReplicas: 3
+    cpuTargetPercentage: 70
+    memoryTargetPercentage: 80
 
 boundary-service:
   image:
@@ -1599,6 +1674,13 @@ egov-url-shortening:
   central-instance-build: true
   central-instance-enabled: true
   central-instance-name: egov
+  replicas: 1
+  hpa:
+    enabled: true
+    minReplicas: 1
+    maxReplicas: 3
+    cpuTargetPercentage: 70
+    memoryTargetPercentage: 80
 
 egov-user-event:
   image:
@@ -1619,6 +1701,13 @@ error-handler:
   central-instance-build: true
   central-instance-enabled: true
   central-instance-name: egov
+  replicas: 1
+  hpa:
+    enabled: true
+    minReplicas: 1
+    maxReplicas: 3
+    cpuTargetPercentage: 70
+    memoryTargetPercentage: 80
 
 user-otp:
   cpu_limits: 1000m
@@ -1629,6 +1718,13 @@ user-otp:
   central-instance-build: true
   central-instance-enabled: true
   central-instance-name: egov
+  replicas: 1
+  hpa:
+    enabled: true
+    minReplicas: 1
+    maxReplicas: 3
+    cpuTargetPercentage: 70
+    memoryTargetPercentage: 80
 
 # <<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<
 kafka-config:
@@ -1973,3 +2069,10 @@ internal-gateway-scg:
     gitSync:
       repo: git@github.com:HCM-CRS-CENTRAL/health-campaign-config
       branch: crs-central-instance
+  replicas: 1
+  hpa:
+    enabled: true
+    minReplicas: 1
+    maxReplicas: 3
+    cpuTargetPercentage: 70
+    memoryTargetPercentage: 80
