@@ -20,6 +20,7 @@ spec:
   ##   kafka-kraft    -> kafka-kraft
   ##   elasticsearch-master / elasticsearch-data / kibana -> es-cluster
   ##   playground / pgadmin -> playground
+  ##   airflow        -> airflow     (backbone-app-set-airflow.yaml)
   destinations:
     - namespace: 'backbone'
       server: https://kubernetes.default.svc
@@ -32,6 +33,8 @@ spec:
     - namespace: 'es-cluster'
       server: https://kubernetes.default.svc
     - namespace: 'playground'
+      server: https://kubernetes.default.svc
+    - namespace: 'airflow'
       server: https://kubernetes.default.svc
 
   ## Cluster-scoped objects rendered by the backbone charts. An AppProject with no

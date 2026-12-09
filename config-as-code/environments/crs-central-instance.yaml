@@ -12,7 +12,7 @@ global:
 cluster-configs:
     namespaces:  
       create: true
-      values: [ backbone, cert-manager, egov, es-cluster, kafka-kraft, logging, monitoring, playground, liberia ]
+      values: [ backbone, cert-manager, egov, es-cluster, kafka-kraft, logging, monitoring, playground, liberia, airflow ]
       
     root-ingress:
       cert-issuer: letsencrypt-prod
@@ -29,6 +29,16 @@ cluster-configs:
       argocd-azure-creds:
         name: argocd-rs-crs-central-instance-azure-creds
         namespace: argocd
+      ## Airflow (argo-cd/backbone/backbone-app-set-airflow.yaml). Every Airflow Secret goes to
+      ## the airflow namespace; egov also gets airflow-admin-credentials for airflow-trigger-service.
+      ## Values: cluster-configs.secrets.airflow in crs-central-instance-secrets.yaml
+      ## (see templates/secrets/airflow-secret.yaml for the keys).
+      airflow:
+        namespace: airflow
+        admin-credentials-namespace: [ egov ]
+      ## + airflow: DAG pods read ELASTIC_USERNAME/ELASTIC_PASSWORD from this Secret.
+      elasticsearch-master-creds:
+        namespace: [ es-cluster, egov, liberia, airflow ]
 
     certificates:
       enabled: true
@@ -41,7 +51,7 @@ cluster-configs:
 
     configmaps:
         egov-config:
-            namespace: [ egov, monitoring, es-cluster, liberia ]
+            namespace: [ egov, monitoring, es-cluster, liberia, airflow ]
             data:
                 db-host: crs-central-instance-server.postgres.database.azure.com ## Add db-host name eg: egov-demo.database.azure.com
                 db-name: crscentralinstance ## Add db-name

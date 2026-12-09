@@ -165,10 +165,14 @@ cluster-configs:
       namespace: [ es-cluster, egov, liberia ]
       name: elasticsearch-master-credentials
     
+    # templates/secrets/airflow-secret.yaml: fixed Secret names (airflow-fernet-key, airflow-metadata, ...),
+    # rendered only when the env's secrets file sets cluster-configs.secrets.airflow.fernet-key.
+    # namespace: gets every Airflow Secret. admin-credentials-namespace: gets only
+    # airflow-admin-credentials (read by health-services/airflow-trigger-service).
     airflow:
-      namespace: egov
-      name: airflow
-    
+      namespace: airflow
+      admin-credentials-namespace: [ egov ]
+
     sso:
       namespace: egov
       name: sso

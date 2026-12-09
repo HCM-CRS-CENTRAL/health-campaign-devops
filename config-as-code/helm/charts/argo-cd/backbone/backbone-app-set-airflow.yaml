@@ -1,0 +1,67 @@
+## Apache Airflow 3 for the CRS central instance (KubernetesExecutor, DAGs by git-sync).
+## Ported from ng-central-prd (deploy-as-code/helm/charts/argo-cd/egov/egov-app-set-airflow.yaml).
+##
+## Chart: backbone-services/airflow, the official apache-airflow chart (1.20.0) vendored as is.
+##   values_original.yaml = chart defaults, values.yaml = this env's overrides.
+##   The env file crs-central-instance.yaml is NOT passed in: the chart is not built on `common`,
+##   and its values.schema.json rejects unknown top-level keys.
+##
+## Needs cluster-configs (cluster-configs-crs-central-instance) synced first; it creates the
+## airflow namespace, egov-config there, the Airflow / Elasticsearch Secrets and the TLS
+## Certificate. Until then the migration Job and pods fail and the sync retries.
+apiVersion: argoproj.io/v1alpha1
+kind: ApplicationSet
+metadata:
+  name: crs-central-backbone-appset-airflow
+  namespace: argocd
+spec:
+  # Airflow keeps its metadata DB (bundled Postgres PVC) and DAG history. If this
+  # ApplicationSet is deleted, keep the workloads and data instead of cascading.
+  syncPolicy:
+    preserveResourcesOnDeletion: true
+
+  generators:
+    - list:
+        elements:
+          - name: airflow
+
+  template:
+    metadata:
+      name: 'backbone-{{name}}'
+      annotations:
+        # Diff-only: changes how drift is detected, never what is applied.
+        argocd.argoproj.io/compare-options: ServerSideDiff=true
+
+    spec:
+      project: backbone-project
+
+      source:
+        repoURL: git@github.com:HCM-CRS-CENTRAL/health-campaign-devops.git
+        targetRevision: crs-central-instance
+        path: config-as-code/helm/charts/backbone-services/{{name}}
+        helm:
+          # Release name drives every resource name (airflow-api-server, ...).
+          # health-services/airflow-trigger-service calls
+          # http://airflow-api-server.airflow.svc.cluster.local:8080 - keep it `airflow`.
+          releaseName: airflow
+          valueFiles:
+            - values_original.yaml
+            - values.yaml
+
+      destination:
+        server: https://kubernetes.default.svc
+        namespace: airflow
+
+      # Manual sync, as in ng-central-prd: every sync re-runs the migration Job (Sync hook)
+      # and the user-creation Job (PostSync hook), so self-heal would run them on every drift.
+      syncPolicy:
+        syncOptions:
+          - ApplyOutOfSyncOnly=true
+          - ServerSideApply=true
+          - CreateNamespace=true
+        retry:
+          limit: 10
+          backoff:
+            duration: 5s
+            factor: 2
+            maxDuration: 3m0s
