@@ -306,8 +306,9 @@ migrateDatabaseJob:
     argocd.argoproj.io/hook: Sync
     argocd.argoproj.io/hook-delete-policy: BeforeHookCreation
 
-# UI users - admin (secret "airflow-admin-credentials") and read-only viewer
-# (secret "airflow-viewer-credentials"), both managed by cluster-configs (SOPS).
+# UI users - admin (secret "airflow-admin-credentials"), read-only viewer
+# (secret "airflow-viewer-credentials") and dst (secret "airflow-dst-credentials", custom role
+# "dst": trigger / pause / clear / view, no admin) - all managed by cluster-configs (SOPS).
 # Runs as an Argo CD PostSync hook, after migrations and all components are healthy.
 # "airflow users create" skips users that already exist, so re-running on every sync is safe;
 # it does not reset the password of an existing user.
@@ -332,6 +333,33 @@ createUserJob:
       set -e
       airflow users create -r {{ .Values.createUserJob.defaultUser.role }} -u {{ .Values.createUserJob.defaultUser.username }} -e {{ .Values.createUserJob.defaultUser.email }} -f {{ .Values.createUserJob.defaultUser.firstName }} -l {{ .Values.createUserJob.defaultUser.lastName }} -p "$AIRFLOW_ADMIN_PASSWORD"
       airflow users create -r Viewer -u "$AIRFLOW_VIEWER_USERNAME" -e viewer@example.com -f Read -l Only -p "$AIRFLOW_VIEWER_PASSWORD"
+
+      # ---- dst: custom role "dst" + its own user (SOPS dst-username / dst-password) ----
+      # Explicit allow-list instead of the built-in roles: "User" can also delete DAGs/runs/task
+      # instances, and in this FAB version even "Viewer" reads Configurations and Pools.
+      # Granted: no can_delete anywhere; nothing on Variables, Connections, Pools, Configurations,
+      # Providers, Plugins, Audit Logs, Users, Roles, Passwords, Triggers or Backfill/Asset writes.
+      # Permission mapping in Airflow 3 (FabAuthManager.is_authorized_dag): a write on a DAG's runs
+      # or tasks needs can_edit on "DAGs" plus the action on the sub-resource.
+      # "roles add-perms" only adds: a permission removed from this list must also be removed by
+      # hand (airflow roles del-perms dst -r <resource> -a <action>).
+      R=dst
+      add() { a=$1; shift; airflow roles add-perms "$R" -a "$a" -r "$@"; }
+      airflow roles create "$R"
+      # 4. view runs, task logs and XCom to debug (read-only), plus own profile/password
+      add can_read "DAGs" "DAG Runs" "Task Instances" "Task Logs" "XComs" "DAG Code" \
+        "DAG Dependencies" "DAG Versions" "DAG Warnings" "ImportError" "Assets" "Asset Aliases" \
+        "Backfills" "Cluster Activity" "Jobs" "Website" "My Profile" "My Password"
+      add can_edit "My Profile" "My Password"
+      add menu_access "Browse" "DAGs" "DAG Runs" "DAG Dependencies" "Task Instances" "Assets" \
+        "Cluster Activity" "Jobs" "Docs" "Documentation"
+      # 2. pause / unpause DAGs                      -> PATCH dag: can_edit DAGs
+      # 1. trigger manual runs                       -> POST dag run: can_edit DAGs + can_create DAG Runs
+      # 3. clear / retry tasks, mark success/failed  -> PUT task instance / dag run:
+      #                                                 can_edit DAGs + DAG Runs + Task Instances
+      add can_edit "DAGs" "DAG Runs" "Task Instances"
+      add can_create "DAG Runs"
+      airflow users create -r "$R" -u "$AIRFLOW_DST_USERNAME" -e dst@example.com -f DST -l Team -p "$AIRFLOW_DST_PASSWORD"
   env:
     - name: AIRFLOW_ADMIN_PASSWORD
       valueFrom:
@@ -348,6 +376,17 @@ createUserJob:
       valueFrom:
         secretKeyRef:
           name: airflow-viewer-credentials
+          key: password
+    # Required by the dst "airflow users create" above, same as the Viewer ones
+    - name: AIRFLOW_DST_USERNAME
+      valueFrom:
+        secretKeyRef:
+          name: airflow-dst-credentials
+          key: username
+    - name: AIRFLOW_DST_PASSWORD
+      valueFrom:
+        secretKeyRef:
+          name: airflow-dst-credentials
           key: password
 
 # Airflow Variables (Admin -> Variables) from Secret "airflow-variables"
