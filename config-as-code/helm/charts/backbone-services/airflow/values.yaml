@@ -350,6 +350,26 @@ createUserJob:
           name: airflow-viewer-credentials
           key: password
 
+# Airflow Variables (Admin -> Variables) from Secret "airflow-variables"
+# (cluster-configs, SOPS: cluster-configs.secrets.airflow.variables, one key per Variable).
+# LOCAL template templates/jobs/set-variables-job.yaml - independent of createUserJob.
+# PostSync hook: runs after migrations and all components are healthy, on every sync, and
+# overwrites those Variables (UI edits to them are reverted; other Variables are untouched).
+setVariablesJob:
+  enabled: true
+  secretName: airflow-variables
+  backoffLimit: 3
+  jobAnnotations:
+    argocd.argoproj.io/hook: PostSync
+    argocd.argoproj.io/hook-delete-policy: BeforeHookCreation
+  resources:
+    requests:
+      cpu: "100m"
+      memory: "256Mi"
+    limits:
+      cpu: "500m"
+      memory: "512Mi"
+
 webserver:
   resources:
     requests:
