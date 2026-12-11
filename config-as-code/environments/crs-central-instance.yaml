@@ -414,8 +414,8 @@ egov-user:
   replicas: 3
   hpa:
     enabled: true
-    minReplicas: 3
-    maxReplicas: 5
+    minReplicas: 5
+    maxReplicas: 7
     cpuTargetPercentage: 70
     memoryTargetPercentage: 80
   heap: -Xmx512m -Xms256m
@@ -860,8 +860,8 @@ egov-hrms:
   cpu_limits: 1000m
   hpa:
     enabled: true
-    minReplicas: 2
-    maxReplicas: 5
+    minReplicas: 5
+    maxReplicas: 7
     cpuTargetPercentage: 70
     memoryTargetPercentage: 80
   image:
@@ -1064,8 +1064,8 @@ individual:
   replicas: 3
   hpa:
     enabled: true
-    minReplicas: 3
-    maxReplicas: 5
+    minReplicas: 5
+    maxReplicas: 7
     cpuTargetPercentage: 70
     memoryTargetPercentage: 80
   heap: -Xmx512m -Xms256m
@@ -1537,8 +1537,8 @@ health-attendance:
   cpu_limits: 1000m
   hpa:
     enabled: true
-    minReplicas: 2
-    maxReplicas: 5
+    minReplicas: 5
+    maxReplicas: 7
     cpuTargetPercentage: 70
     memoryTargetPercentage: 80
   attendance-register-default-limit: '100'
