@@ -1280,7 +1280,7 @@ project-factory:
     - |
       sed -i 's/--max-old-space-size=3072/--max-old-space-size=2048/g' package.json
       yarn prod
-  replicas: 2
+  replicas: 3
   heap: -Xmx2048m -Xms512m
   memory_limits: 2.5Gi
   memory_requests: 1500Mi
@@ -1291,7 +1291,7 @@ project-factory:
   namespace: egov
   tenantIdPattern: (liberia)-
   hpa:
-    enabled: true
+    enabled: false
     minReplicas: 2
     maxReplicas: 5
     cpuTargetPercentage: 70
