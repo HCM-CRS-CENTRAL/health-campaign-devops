@@ -1204,10 +1204,10 @@ project-factory:
     dbMigration:
       image:
         repository: project-factory-db
-        tag: master-ekfrazo-1-1937e69
+        tag: project-factory-prod-bulkmapping-97843ca
   image:
     repository: egovio/project-factory
-    tag: master-ekfrazo-1-1937e69
+    tag: project-factory-prod-bulkmapping-97843ca
   groupId: egov-project-factory
   ingress:
     name: egov-project-factory
