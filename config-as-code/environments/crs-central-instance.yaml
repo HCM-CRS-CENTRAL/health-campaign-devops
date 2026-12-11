@@ -1029,8 +1029,8 @@ project:
   cpu_requests: 300m
   hpa:
     enabled: true
-    minReplicas: 3
-    maxReplicas: 5
+    minReplicas: 5
+    maxReplicas: 7
     cpuTargetPercentage: 70
     memoryTargetPercentage: 80
   image:
