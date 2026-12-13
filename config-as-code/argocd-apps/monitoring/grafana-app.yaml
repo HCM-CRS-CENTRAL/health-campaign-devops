@@ -47,6 +47,44 @@ spec:
                 type: loki
                 url: http://loki-stack:3100
                 access: proxy
+        dashboardProviders:
+          dashboardproviders.yaml:
+            apiVersion: 1
+            providers:
+              - name: grafana-dashboards-kubernetes
+                orgId: 1
+                folder: Kubernetes
+                type: file
+                disableDeletion: true
+                editable: true
+                options:
+                  path: /var/lib/grafana/dashboards/grafana-dashboards-kubernetes
+        dashboards:
+          grafana-dashboards-kubernetes:
+            k8s-views-global:
+              url: https://raw.githubusercontent.com/dotdc/grafana-dashboards-kubernetes/master/dashboards/k8s-views-global.json
+              token: ''
+            k8s-views-namespaces:
+              url: https://raw.githubusercontent.com/dotdc/grafana-dashboards-kubernetes/master/dashboards/k8s-views-namespaces.json
+              token: ''
+            k8s-views-nodes:
+              url: https://raw.githubusercontent.com/dotdc/grafana-dashboards-kubernetes/master/dashboards/k8s-views-nodes.json
+              token: ''
+            k8s-views-pods:
+              url: https://raw.githubusercontent.com/egovernments/configs/master/monitoring-dashboards/Kubernetes-Views-Pods.json
+              token: ''
+            ingress-dashboard:
+              url: https://raw.githubusercontent.com/egovernments/configs/master/monitoring-dashboards/k8s-ingress-dashbaord.json
+              token: ''
+            Loki-Logs:
+              url: https://raw.githubusercontent.com/egovernments/configs/master/monitoring-dashboards/loki.json
+              token: ''
+            BlackBox:
+              url: https://raw.githubusercontent.com/egovernments/configs/master/monitoring-dashboards/blackbox.json
+              token: ''
+            persistent-volumes:
+              url: https://raw.githubusercontent.com/egovernments/configs/master/monitoring-dashboards/kubernetes-persistent-volumes.json
+              token: ''
         persistence:
           enabled: true
           size: 10Gi
