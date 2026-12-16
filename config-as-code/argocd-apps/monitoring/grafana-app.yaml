@@ -59,6 +59,17 @@ spec:
                 editable: true
                 options:
                   path: /var/lib/grafana/dashboards/grafana-dashboards-kubernetes
+              # PVC usage dashboard shipped by kube-prometheus-stack, mounted from its ConfigMap
+              - name: kube-prometheus-stack-pvc
+                orgId: 1
+                folder: Kubernetes
+                type: file
+                disableDeletion: true
+                editable: true
+                options:
+                  path: /var/lib/grafana/dashboards/kube-prometheus-stack-pvc
+        dashboardsConfigMaps:
+          kube-prometheus-stack-pvc: kube-prometheus-stack-persistentvolumesusage
         dashboards:
           grafana-dashboards-kubernetes:
             k8s-views-global:
