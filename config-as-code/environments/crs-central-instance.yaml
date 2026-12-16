@@ -1284,7 +1284,7 @@ project-factory:
   heap: -Xmx2048m -Xms512m
   memory_limits: 2.5Gi
   memory_requests: 1500Mi
-  cpu_limits: 1500m
+  cpu_limits: 3
   cpu_requests: 200m
   central-instance-build: true
   central-instance-enabled: true
@@ -1417,12 +1417,12 @@ excel-ingestion:
   central-instance-enabled: true
   central-instance-name: egov
   kafka-tenant-id-pattern: (liberia)-
-  cpu_limits: 2000m
+  cpu_limits: 2
   cpu_requests: 500m
   memory_requests: 768Mi
   replicas: 1
   hpa:
-    enabled: true
+    enabled: false
     minReplicas: 1
     maxReplicas: 3
     cpuTargetPercentage: 70
