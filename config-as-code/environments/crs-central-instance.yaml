@@ -1204,10 +1204,10 @@ project-factory:
     dbMigration:
       image:
         repository: project-factory-db
-        tag: project-factory-prod-bulkmapping-696e142
+        tag: project-factory-prod-bulkmapping-d4dc05a
   image:
     repository: egovio/project-factory
-    tag: project-factory-prod-bulkmapping-696e142
+    tag: project-factory-prod-bulkmapping-d4dc05a
   groupId: egov-project-factory
   ingress:
     name: egov-project-factory
