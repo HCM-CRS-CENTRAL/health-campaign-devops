@@ -1204,10 +1204,10 @@ project-factory:
     dbMigration:
       image:
         repository: project-factory-db
-        tag: project-factory-prod-bulkmapping-e861ef3
+        tag: project-factory-prod-bulkmapping-696e142
   image:
     repository: egovio/project-factory
-    tag: project-factory-prod-bulkmapping-e861ef3
+    tag: project-factory-prod-bulkmapping-696e142
   groupId: egov-project-factory
   ingress:
     name: egov-project-factory
@@ -1392,10 +1392,10 @@ excel-ingestion:
     dbMigration:
       image:
         repository: excel-ingestion-db
-        tag: master-ekfrazo-32cf9ce
+        tag: project-factory-prod-bulkmapping-696e142
   image:
     repository: egovio/excel-ingestion
-    tag: master-ekfrazo-32cf9ce
+    tag: project-factory-prod-bulkmapping-696e142
   group-id: egov-excel-ingestion
   excel-row-limit: '20000'
   egov-mdms-service-host-key: mdms-v2
