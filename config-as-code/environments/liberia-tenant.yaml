@@ -213,7 +213,7 @@ transformer:
   hpa:
     enabled: true
     minReplicas: 3
-    maxReplicas: 5
+    maxReplicas: 4
     cpuTargetPercentage: 70
     memoryTargetPercentage: 80
   heap: -Xmx768m -Xms512m
