@@ -35,7 +35,7 @@ dashboard-ui:
   memory_requests: 100Mi
   image:
     repository: egovio/dashboard-ui
-    tag: HDDF-4931-maps-de15fcf
+    tag: HDDF-4931-maps-60d25b7
   ingress:
     rateLimitEnabled: 'false'
   custom-js-injection: |
