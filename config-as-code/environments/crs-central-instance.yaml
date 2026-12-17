@@ -191,6 +191,7 @@ inbox-v2:
 
 
 inbox:
+  java-tool-options: "-XX:+UnlockDiagnosticVMOptions -XX:-UseBASE64Intrinsics"
   namespace: egov
   image:
     repository: egovio/inbox
@@ -220,6 +221,7 @@ inbox:
   central-instance-enabled: true
       
 egov-filestore:
+  java-tool-options: "-XX:+UnlockDiagnosticVMOptions -XX:-UseBASE64Intrinsics"
   cpu_limits: 1000m
   initContainers:
     dbMigration:
@@ -257,6 +259,7 @@ egov-filestore:
   central-instance-enabled: false
 
 egov-idgen:
+  java-tool-options: "-XX:+UnlockDiagnosticVMOptions -XX:-UseBASE64Intrinsics"
   cpu_limits: 1000m
   memory_requests: 768Mi
   image:
@@ -284,6 +287,7 @@ egov-idgen:
   central-instance-name: egov
 
 beneficiary-idgen:
+  java-tool-options: "-XX:+UnlockDiagnosticVMOptions -XX:-UseBASE64Intrinsics"
   memory_requests: 768Mi
   hpa:
     enabled: true
@@ -310,6 +314,7 @@ beneficiary-idgen:
 
 
 household:
+  java-tool-options: "-XX:+UnlockDiagnosticVMOptions -XX:-UseBASE64Intrinsics"
   memory_requests: 1Gi
   cpu_requests: 300m
   replicas: 3
@@ -334,6 +339,7 @@ household:
   memory_limits: 1.5Gi
 
 service-request:
+  java-tool-options: "-XX:+UnlockDiagnosticVMOptions -XX:-UseBASE64Intrinsics"
   cpu_limits: 1000m
   memory_requests: 384Mi
   image:
@@ -356,6 +362,7 @@ service-request:
     memoryTargetPercentage: 80
 
 egov-notification-sms:
+  java-tool-options: "-XX:+UnlockDiagnosticVMOptions -XX:-UseBASE64Intrinsics"
   cpu_limits: 1000m
   memory_requests: 384Mi
   image:
@@ -448,6 +455,7 @@ chatbot:
   user-service-chatbot-citizen-passwrord: "123456"
 
 egov-malware-detection:
+  java-tool-options: "-XX:+UnlockDiagnosticVMOptions -XX:-UseBASE64Intrinsics"
   cpu_limits: 1000m
   memory_requests: 576Mi
   image:
@@ -510,6 +518,7 @@ airflow-trigger-service:
 
 
 audit-service:
+  java-tool-options: "-XX:+UnlockDiagnosticVMOptions -XX:-UseBASE64Intrinsics"
   cpu_limits: 1000m
   memory_requests: 384Mi
   image:
@@ -554,6 +563,7 @@ egov-mdms-service:
   java-args: -Dspring.profiles.active=monitoring
 
 egov-indexer:
+  java-tool-options: "-XX:+UnlockDiagnosticVMOptions -XX:-UseBASE64Intrinsics"
   cpu_limits: 1000m
   memory_requests: 1Gi
   replicas: 3
@@ -583,6 +593,7 @@ egov-indexer:
   egov-indexer-yaml-repo-path: /work-dir/health-campaign-config/egov-indexer/common,/work-dir/health-campaign-config/egov-indexer/liberia
 
 egov-persister:
+  java-tool-options: "-XX:+UnlockDiagnosticVMOptions -XX:-UseBASE64Intrinsics"
   cpu_limits: 1000m
   image:
     repository: egovio/egov-persister
@@ -723,6 +734,7 @@ redoc:
 # gateway >>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>
 
 gateway:
+  java-tool-options: "-XX:+UnlockDiagnosticVMOptions -XX:-UseBASE64Intrinsics"
   cpu_limits: 1000m
   image:
     repository: egovio/gateway
@@ -792,6 +804,7 @@ zuul:
   egov-mixed-mode-endpoints-whitelist: "/pgr/seva/v1/_create,/pgr/seva/v1/_search,/pgr/seva/v1/_count,/workflow/history/v1/_search,/filestore/v1/files/id,/filestore/v1/files,/filestore/v1/files/tag,/egov-common-masters/departments/_search,/pt-property/property/propertytypes/_search,/pt-property/properties/_search,/pt-property/property/usages/_search,/egov-idgen/id/_generate,/egf-masters/financialyears/_search,/egov-common-workflows/process/_start,/egov-common-workflows/process/_search,/egov-common-workflows/tasks,/egov-common-workflows/tasks/{id}/_update,/user/_search,/billing-service/demand/_dues,/billing-service/bill/_generate,/billing-service/demand/_create,/wcms/masters/waterchargesconfig/_search,/wcms/masters/usagetypes/_search,/wcms/masters/pipesizes/_search,/wcms-connection/connection/_getbillingtypes,/wcms-connection/connection/_getconnectiontypes,/wcms/masters/sourcetypes/_search,/wcms/masters/supplytypes/_search,/wcms/masters/storagereservoirs/_search,/wcms/masters/treatmentplants/_search,/wcms/masters/documenttypes-applicationtypes/_search,/wcms/masters/donations/_search,/wcms/masters/nonmeterwaterrates/_search,/wcms-connection/connection/_create,/egov-common-masters/genders/_search,/egov-common-workflows/designations/_search,/access/v1/actions/mdms/_get,/tl-services/v1/BPAREG/_create,/tl-services/v1/BPAREG/_update,/tl-calculator/v1/BPAREG/_getbill,/property-services/property/_search,/billing-service/bill/v2/_search,/egov-location/location/v11/boundarys/_search,/pg-service/transaction/v1/_create,/collection-services/payments/_search,/pdf-service/v1/_create,/billing-service/bill/v2/_fetchbill,/pg-service/transaction/v1/_update,/ws-services/wc/_search,/sw-services/swc/_search,/edcr/rest/dcr/scrutinydetails,/edcr/rest/dcr/occomparison,/egov-pdf/download/PAYMENT/consolidatedreceipt,/collection-services/payments/PT/_search,/collection-services/payments/WS/_search,/collection-services/payments/SW/_search,/collection-services/payments/WS.ONE_TIME_FEE/_search,/collection-services/payments/SW.ONE_TIME_FEE/_search,/turn-io-adapter/_transform,/egov-user-event/v1/events/_search"
 
 egov-localization:
+  java-tool-options: "-XX:+UnlockDiagnosticVMOptions -XX:-UseBASE64Intrinsics"
   image:
     repository: egovio/egov-localization
     tag: redis-localization-key-5c0a4c4
@@ -828,6 +841,7 @@ finance-collections-voucher-consumer:
 
 
 egov-workflow-v2:
+  java-tool-options: "-XX:+UnlockDiagnosticVMOptions -XX:-UseBASE64Intrinsics"
   cpu_limits: 1000m
   memory_limits: 768Mi
   memory_requests: 512Mi
@@ -857,6 +871,7 @@ egov-workflow-v2:
   central-instance-name: egov
 
 egov-hrms:
+  java-tool-options: "-XX:+UnlockDiagnosticVMOptions -XX:-UseBASE64Intrinsics"
   cpu_limits: 1000m
   hpa:
     enabled: true
@@ -890,6 +905,7 @@ egov-hrms:
 
 
 mdms-v2:
+  java-tool-options: "-XX:+UnlockDiagnosticVMOptions -XX:-UseBASE64Intrinsics"
   image:
     repository: egovio/mdms-v2
     tag: central-instance-28a606e
@@ -919,6 +935,7 @@ mdms-v2:
 
 
 egov-otp:
+  java-tool-options: "-XX:+UnlockDiagnosticVMOptions -XX:-UseBASE64Intrinsics"
   cpu_limits: 1000m
   memory_requests: 384Mi
   image:
@@ -952,6 +969,7 @@ egov-weekly-impact-notifier:
   schedule: "30 07 * * *"
 
 egov-enc-service:
+  java-tool-options: "-XX:+UnlockDiagnosticVMOptions -XX:-UseBASE64Intrinsics"
   cpu_limits: 1000m
   memory_requests: 512Mi
   hpa:
@@ -977,6 +995,7 @@ egov-enc-service:
   central-instance-name: egov
 
 egov-accesscontrol:
+  java-tool-options: "-XX:+UnlockDiagnosticVMOptions -XX:-UseBASE64Intrinsics"
   cpu_limits: 1000m
   memory_limits: 768Mi
   memory_requests: 512Mi
@@ -1000,6 +1019,7 @@ egov-accesscontrol:
 # <<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<< Health Services
 
 facility:
+  java-tool-options: "-XX:+UnlockDiagnosticVMOptions -XX:-UseBASE64Intrinsics"
   hpa:
     enabled: true
     minReplicas: 3
@@ -1025,6 +1045,7 @@ facility:
   memory_requests: 512Mi
 
 project:
+  java-tool-options: "-XX:+UnlockDiagnosticVMOptions -XX:-UseBASE64Intrinsics"
   cpu_limits: 1000m
   cpu_requests: 300m
   hpa:
@@ -1053,6 +1074,7 @@ project:
 
 
 individual:
+  java-tool-options: "-XX:+UnlockDiagnosticVMOptions -XX:-UseBASE64Intrinsics"
   image:
     repository: egovio/individual
     tag: customize-2.1-individual-sierra-fc80e80
@@ -1080,6 +1102,7 @@ individual:
   memory_requests: 1Gi
 
 product:
+  java-tool-options: "-XX:+UnlockDiagnosticVMOptions -XX:-UseBASE64Intrinsics"
   cpu_limits: 1000m
   memory_requests: 768Mi
   hpa:
@@ -1105,6 +1128,7 @@ product:
 
 
 referralmanagement:
+  java-tool-options: "-XX:+UnlockDiagnosticVMOptions -XX:-UseBASE64Intrinsics"
   cpu_limits: 1000m
   memory_requests: 1.75Gi
   cpu_requests: 300m
@@ -1153,6 +1177,7 @@ referralmanagement:
 
 
 pgr-services:
+  java-tool-options: "-XX:+UnlockDiagnosticVMOptions -XX:-UseBASE64Intrinsics"
   cpu_limits: 1000m
   memory_requests: 384Mi
   image:
@@ -1175,6 +1200,7 @@ pgr-services:
     memoryTargetPercentage: 80
 
 stock:
+  java-tool-options: "-XX:+UnlockDiagnosticVMOptions -XX:-UseBASE64Intrinsics"
   memory_limits: 1Gi
   cpu_limits: 1000m
   memory_requests: 768Mi
@@ -1330,6 +1356,7 @@ boundary-management:
     memoryTargetPercentage: 80
 
 plan-service:
+  java-tool-options: "-XX:+UnlockDiagnosticVMOptions -XX:-UseBASE64Intrinsics"
   image:
     repository: egovio/plan-service
     tag: master-b912a1c
@@ -1349,6 +1376,7 @@ plan-service:
   memory_limits: 1740Mi
 
 census-service:
+  java-tool-options: "-XX:+UnlockDiagnosticVMOptions -XX:-UseBASE64Intrinsics"
   cpu_limits: 1000m
   memory_requests: 384Mi
   replicas: 0
@@ -1377,6 +1405,7 @@ resource-estimation-service:
   egov-mdms-service-v2-endpoint-key: "/mdms-v2/v2/_search"
 
 resource-generator:
+  java-tool-options: "-XX:+UnlockDiagnosticVMOptions -XX:-UseBASE64Intrinsics"
   image:
     repository: egovio/resource-generator
     tag: master-b912a1c
@@ -1388,6 +1417,7 @@ resource-generator:
   egov-mdms-service-v2-endpoint-key: "/mdms-v2/v2/_search"
 
 excel-ingestion:
+  java-tool-options: "-XX:+UnlockDiagnosticVMOptions -XX:-UseBASE64Intrinsics"
   initContainers:
     dbMigration:
       image:
@@ -1429,6 +1459,7 @@ excel-ingestion:
     memoryTargetPercentage: 80
 
 worker-registry:
+  java-tool-options: "-XX:+UnlockDiagnosticVMOptions -XX:-UseBASE64Intrinsics"
   memory_limits: 512Mi
   cpu_limits: 1000m
   hpa:
@@ -1455,6 +1486,7 @@ worker-registry:
   namespace: egov
 
 health-notification-service:
+  java-tool-options: "-XX:+UnlockDiagnosticVMOptions -XX:-UseBASE64Intrinsics"
   image:
     repository: egovio/health-notification-service
     tag: health-notification-service-b83cc15
@@ -1481,6 +1513,7 @@ health-notification-service:
     memoryTargetPercentage: 80
 
 egov-notification-push:
+  java-tool-options: "-XX:+UnlockDiagnosticVMOptions -XX:-UseBASE64Intrinsics"
   image:
     repository: egovio/egov-notification-push
     tag: nigeria-go-deep-push-notification-batch-559f031
@@ -1517,6 +1550,7 @@ transformer:
   spring-kafka-consumer-max-poll-records: 20
 
 health-attendance:
+  java-tool-options: "-XX:+UnlockDiagnosticVMOptions -XX:-UseBASE64Intrinsics"
   replicas: 2
   image:
     repository: egovio/health-attendance
@@ -1548,6 +1582,7 @@ health-attendance:
   central-instance-name: egov
 
 health-expense:
+  java-tool-options: "-XX:+UnlockDiagnosticVMOptions -XX:-UseBASE64Intrinsics"
   cpu_limits: 1000m
   memory_requests: 384Mi
   image:
@@ -1578,6 +1613,7 @@ health-expense:
     memoryTargetPercentage: 80
 
 health-muster-roll:
+  java-tool-options: "-XX:+UnlockDiagnosticVMOptions -XX:-UseBASE64Intrinsics"
   cpu_limits: 1000m
   memory_requests: 384Mi
   image:
@@ -1622,6 +1658,7 @@ health-muster-roll:
     memoryTargetPercentage: 80
 
 boundary-service:
+  java-tool-options: "-XX:+UnlockDiagnosticVMOptions -XX:-UseBASE64Intrinsics"
   image:
     repository: egovio/boundary-service
     tag: master-perf-sierra-boundary-dd7f9be
@@ -1658,6 +1695,7 @@ dss-dashboard:
   central-instance-enabled: true
 
 egov-notification-mail:
+  java-tool-options: "-XX:+UnlockDiagnosticVMOptions -XX:-UseBASE64Intrinsics"
   cpu_limits: 1000m
   memory_requests: 384Mi
   image:
@@ -1668,6 +1706,7 @@ egov-notification-mail:
   central-instance-name: egov
 
 egov-url-shortening:
+  java-tool-options: "-XX:+UnlockDiagnosticVMOptions -XX:-UseBASE64Intrinsics"
   cpu_limits: 1000m
   memory_requests: 384Mi
   image:
@@ -1720,6 +1759,7 @@ error-handler:
     memoryTargetPercentage: 80
 
 user-otp:
+  java-tool-options: "-XX:+UnlockDiagnosticVMOptions -XX:-UseBASE64Intrinsics"
   cpu_limits: 1000m
   memory_requests: 384Mi
   image:
@@ -2068,6 +2108,7 @@ loki:
       retention_period: 168h  # 7 days
 
 internal-gateway-scg:
+  java-tool-options: "-XX:+UnlockDiagnosticVMOptions -XX:-UseBASE64Intrinsics"
   cpu_limits: 1000m
   memory_requests: 384Mi
   image:

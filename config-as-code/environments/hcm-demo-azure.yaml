@@ -261,6 +261,7 @@ inbox-v2:
 
 
 inbox:
+  java-tool-options: "-XX:+UnlockDiagnosticVMOptions -XX:-UseBASE64Intrinsics"
   namespace: egov
   image:
     repository: egovio/inbox
@@ -288,6 +289,7 @@ inbox:
   central-instance-enabled: true
       
 egov-filestore:
+  java-tool-options: "-XX:+UnlockDiagnosticVMOptions -XX:-UseBASE64Intrinsics"
   initContainers:
     dbMigration:
       image:
@@ -324,6 +326,7 @@ egov-filestore:
   central-instance-enabled: true
 
 egov-idgen:
+  java-tool-options: "-XX:+UnlockDiagnosticVMOptions -XX:-UseBASE64Intrinsics"
   image:
     repository: egovio/egov-idgen
     tag: 2.9-LTS-IDgen-mdmsDatacache-bd2b4f1
@@ -349,6 +352,7 @@ egov-idgen:
   autocreate-new-seq: "true"
 
 beneficiary-idgen:
+  java-tool-options: "-XX:+UnlockDiagnosticVMOptions -XX:-UseBASE64Intrinsics"
   image:
     repository: egovio/beneficiary-idgen
     tag: beneficiary-idgen-central-instance-a8d144a
@@ -413,6 +417,7 @@ beneficiary-idgen:
 
 
 household:
+  java-tool-options: "-XX:+UnlockDiagnosticVMOptions -XX:-UseBASE64Intrinsics"
   image:
     repository: egovio/household
     tag: master-b912a1c
@@ -435,6 +440,7 @@ household:
   egov-mdms-service-endpoint-key: "/mdms-v2/v1/_search"
 
 service-request:
+  java-tool-options: "-XX:+UnlockDiagnosticVMOptions -XX:-UseBASE64Intrinsics"
   image:
     repository: egovio/service-request
     tag: master-7f8a6b8
@@ -448,6 +454,7 @@ service-request:
   central-instance-enabled: true
 
 egov-notification-sms:
+  java-tool-options: "-XX:+UnlockDiagnosticVMOptions -XX:-UseBASE64Intrinsics"
   image:
     repository: egovio/egov-notification-sms
     tag: DIGIT-2.9-LTS-07f47790b8-7
@@ -530,6 +537,7 @@ chatbot:
   user-service-chatbot-citizen-passwrord: "123456"
 
 egov-malware-detection:
+  java-tool-options: "-XX:+UnlockDiagnosticVMOptions -XX:-UseBASE64Intrinsics"
   image:
     repository: egovio/egov-malware-detection
     tag: master-malware-fix-77a437a
@@ -590,6 +598,7 @@ airflow-trigger-service:
 
 
 audit-service:
+  java-tool-options: "-XX:+UnlockDiagnosticVMOptions -XX:-UseBASE64Intrinsics"
   image:
     repository: egovio/audit-service
     tag: master-1e8d2bb
@@ -624,6 +633,7 @@ egov-mdms-service:
   java-args: -Dspring.profiles.active=monitoring
 
 egov-indexer:
+  java-tool-options: "-XX:+UnlockDiagnosticVMOptions -XX:-UseBASE64Intrinsics"
   image:
     repository: egovio/egov-indexer
     tag: master-1e8d2bb
@@ -650,6 +660,7 @@ egov-indexer:
   egov-indexer-yaml-repo-path: "/work-dir/health-campaign-config/egov-indexer/demo,file:///work-dir/health-campaign-config/egov-indexer/egov-error-queue-indexer.yml,file:///work-dir/health-campaign-config/egov-indexer/demo/attendance-service-indexer.yml,file:///work-dir/health-campaign-config/egov-indexer/demo/census-service-indexer.yml,file:///work-dir/health-campaign-config/egov-indexer/demo/egov-error-queue-indexer.yml,file:///work-dir/health-campaign-config/egov-indexer/demo/egov-uploader-indexer.yml,file:///work-dir/health-campaign-config/egov-indexer/demo/error-queue.yml,file:///work-dir/health-campaign-config/egov-indexer/demo/expense-bill-service-indexer.yml,file:///work-dir/health-campaign-config/egov-indexer/demo/facility-indexer.yml,file:///work-dir/health-campaign-config/egov-indexer/demo/health-notification-service-indexer.yml,file:///work-dir/health-campaign-config/egov-indexer/demo/household-indexer.yml,file:///work-dir/health-campaign-config/egov-indexer/demo/household-member-indexer.yml,file:///work-dir/health-campaign-config/egov-indexer/demo/individual-indexer.yml,file:///work-dir/health-campaign-config/egov-indexer/demo/muster-service-indexer.yml,file:///work-dir/health-campaign-config/egov-indexer/demo/pgr-services.yml,file:///work-dir/health-campaign-config/egov-indexer/demo/plan-service-indexer.yml,file:///work-dir/health-campaign-config/egov-indexer/demo/product-indexer.yml,file:///work-dir/health-campaign-config/egov-indexer/demo/project-indexer.yml,file:///work-dir/health-campaign-config/egov-indexer/demo/project-staff-indexer.yml,file:///work-dir/health-campaign-config/egov-indexer/demo/project-task-indexer.yml,file:///work-dir/health-campaign-config/egov-indexer/demo/referral-management-indexer.yml,file:///work-dir/health-campaign-config/egov-indexer/demo/service-request-indexer.yml,file:///work-dir/health-campaign-config/egov-indexer/demo/stock-indexer.yml,file:///work-dir/health-campaign-config/egov-indexer/demo/transformed-error-tracer.yml,file:///work-dir/health-campaign-config/egov-indexer/demo/transformer-error-indexer.yml,file:///work-dir/health-campaign-config/egov-indexer/demo/transformer-pgr-services.yml,file:///work-dir/health-campaign-config/egov-indexer/demo/user-action-indexer.yml"
 
 egov-persister:
+  java-tool-options: "-XX:+UnlockDiagnosticVMOptions -XX:-UseBASE64Intrinsics"
   image:
     repository: egovio/egov-persister
     tag: master-perf-fe334d2
@@ -786,6 +797,7 @@ redoc:
 # gateway >>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>
 
 gateway:
+  java-tool-options: "-XX:+UnlockDiagnosticVMOptions -XX:-UseBASE64Intrinsics"
   image:
     repository: egovio/gateway
     tag: HCMPRE-2023-corrfix-tenantId-11a40a1
@@ -853,6 +865,7 @@ zuul:
   egov-mixed-mode-endpoints-whitelist: "/pgr/seva/v1/_create,/pgr/seva/v1/_search,/pgr/seva/v1/_count,/workflow/history/v1/_search,/filestore/v1/files/id,/filestore/v1/files,/filestore/v1/files/tag,/egov-common-masters/departments/_search,/pt-property/property/propertytypes/_search,/pt-property/properties/_search,/pt-property/property/usages/_search,/egov-idgen/id/_generate,/egf-masters/financialyears/_search,/egov-common-workflows/process/_start,/egov-common-workflows/process/_search,/egov-common-workflows/tasks,/egov-common-workflows/tasks/{id}/_update,/user/_search,/billing-service/demand/_dues,/billing-service/bill/_generate,/billing-service/demand/_create,/wcms/masters/waterchargesconfig/_search,/wcms/masters/usagetypes/_search,/wcms/masters/pipesizes/_search,/wcms-connection/connection/_getbillingtypes,/wcms-connection/connection/_getconnectiontypes,/wcms/masters/sourcetypes/_search,/wcms/masters/supplytypes/_search,/wcms/masters/storagereservoirs/_search,/wcms/masters/treatmentplants/_search,/wcms/masters/documenttypes-applicationtypes/_search,/wcms/masters/donations/_search,/wcms/masters/nonmeterwaterrates/_search,/wcms-connection/connection/_create,/egov-common-masters/genders/_search,/egov-common-workflows/designations/_search,/access/v1/actions/mdms/_get,/tl-services/v1/BPAREG/_create,/tl-services/v1/BPAREG/_update,/tl-calculator/v1/BPAREG/_getbill,/property-services/property/_search,/billing-service/bill/v2/_search,/egov-location/location/v11/boundarys/_search,/pg-service/transaction/v1/_create,/collection-services/payments/_search,/pdf-service/v1/_create,/billing-service/bill/v2/_fetchbill,/pg-service/transaction/v1/_update,/ws-services/wc/_search,/sw-services/swc/_search,/edcr/rest/dcr/scrutinydetails,/edcr/rest/dcr/occomparison,/egov-pdf/download/PAYMENT/consolidatedreceipt,/collection-services/payments/PT/_search,/collection-services/payments/WS/_search,/collection-services/payments/SW/_search,/collection-services/payments/WS.ONE_TIME_FEE/_search,/collection-services/payments/SW.ONE_TIME_FEE/_search,/turn-io-adapter/_transform,/egov-user-event/v1/events/_search"
 
 egov-localization:
+  java-tool-options: "-XX:+UnlockDiagnosticVMOptions -XX:-UseBASE64Intrinsics"
   image:
     repository: egovio/egov-localization
     tag: redis-localization-key-localization-consumer-5f65e53
@@ -889,6 +902,7 @@ finance-collections-voucher-consumer:
 
 
 egov-workflow-v2:
+  java-tool-options: "-XX:+UnlockDiagnosticVMOptions -XX:-UseBASE64Intrinsics"
   image:
     repository: egovio/egov-workflow-v2
     tag: central-instance-1248cc50e5-38
@@ -908,6 +922,7 @@ egov-workflow-v2:
   pdf-link: "/download/epass?tenantId={TENANTID}&ids={UUID}"
 
 egov-hrms:
+  java-tool-options: "-XX:+UnlockDiagnosticVMOptions -XX:-UseBASE64Intrinsics"
   image:
     repository: egovio/egov-hrms
     tag: master-bd88994
@@ -933,6 +948,7 @@ egov-hrms:
 
 
 mdms-v2:
+  java-tool-options: "-XX:+UnlockDiagnosticVMOptions -XX:-UseBASE64Intrinsics"
   image:
     repository: egovio/mdms-v2
     tag: central-instance-tracerNew-eb7ff05
@@ -965,6 +981,7 @@ mdms-v2:
 
 
 egov-otp:
+  java-tool-options: "-XX:+UnlockDiagnosticVMOptions -XX:-UseBASE64Intrinsics"
   image:
     repository: egovio/egov-otp
     tag: central-instance-a0fc793059-8
@@ -987,6 +1004,7 @@ egov-weekly-impact-notifier:
   schedule: "30 07 * * *"
 
 egov-enc-service:
+  java-tool-options: "-XX:+UnlockDiagnosticVMOptions -XX:-UseBASE64Intrinsics"
   image:
     repository: egovio/egov-enc-service
     tag: central-instance-tracerNew-eb7ff05
@@ -1003,6 +1021,7 @@ egov-enc-service:
   memory_limits: 512Mi
 
 egov-accesscontrol:
+  java-tool-options: "-XX:+UnlockDiagnosticVMOptions -XX:-UseBASE64Intrinsics"
   image:
     repository: egovio/egov-accesscontrol
     tag: sqli-fix-egov-accesscontrol-master-1e8d2bb-0f5bc43
@@ -1023,6 +1042,7 @@ egov-accesscontrol:
 # <<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<< Health Services
 
 facility:
+  java-tool-options: "-XX:+UnlockDiagnosticVMOptions -XX:-UseBASE64Intrinsics"
   image:
     repository: egovio/facility
     tag: master-b912a1c
@@ -1039,6 +1059,7 @@ facility:
   memory_limits: 512Mi
 
 project:
+  java-tool-options: "-XX:+UnlockDiagnosticVMOptions -XX:-UseBASE64Intrinsics"
   image:
     repository: egovio/project
     tag: master-61d9356
@@ -1059,6 +1080,7 @@ project:
 
 
 individual:
+  java-tool-options: "-XX:+UnlockDiagnosticVMOptions -XX:-UseBASE64Intrinsics"
   image:
     repository: egovio/individual
     tag: master-bd88994
@@ -1090,6 +1112,7 @@ individual:
   server-tomcat-max-threads: "200"
 
 product:
+  java-tool-options: "-XX:+UnlockDiagnosticVMOptions -XX:-UseBASE64Intrinsics"
   image:
     repository: egovio/product
     tag: master-b912a1c
@@ -1107,6 +1130,7 @@ product:
 
 
 referralmanagement:
+  java-tool-options: "-XX:+UnlockDiagnosticVMOptions -XX:-UseBASE64Intrinsics"
   image:
     repository: egovio/referralmanagement
     tag: master-b912a1c
@@ -1127,6 +1151,7 @@ referralmanagement:
 
 
 pgr-services:
+  java-tool-options: "-XX:+UnlockDiagnosticVMOptions -XX:-UseBASE64Intrinsics"
   image:
     repository: egovio/pgr-services
     tag: master-d673cfa
@@ -1140,6 +1165,7 @@ pgr-services:
   central-instance-enabled: true
 
 stock:
+  java-tool-options: "-XX:+UnlockDiagnosticVMOptions -XX:-UseBASE64Intrinsics"
   image:
     repository: egovio/stock
     tag: master-b912a1c
@@ -1258,6 +1284,7 @@ boundary-management:
   central-instance-enabled: true
 
 plan-service:
+  java-tool-options: "-XX:+UnlockDiagnosticVMOptions -XX:-UseBASE64Intrinsics"
   image:
     repository: egovio/plan-service
     tag: master-b912a1c
@@ -1277,6 +1304,7 @@ plan-service:
   memory_limits: 1740Mi
 
 census-service:
+  java-tool-options: "-XX:+UnlockDiagnosticVMOptions -XX:-UseBASE64Intrinsics"
   image:
     repository: egovio/census-service
     tag: master-b912a1c
@@ -1293,6 +1321,7 @@ resource-estimation-service:
   egov-mdms-service-v2-endpoint-key: "/mdms-v2/v2/_search"
 
 resource-generator:
+  java-tool-options: "-XX:+UnlockDiagnosticVMOptions -XX:-UseBASE64Intrinsics"
   image:
     repository: egovio/resource-generator
     tag: master-b912a1c
@@ -1304,6 +1333,7 @@ resource-generator:
   egov-mdms-service-v2-endpoint-key: "/mdms-v2/v2/_search"
 
 excel-ingestion:
+  java-tool-options: "-XX:+UnlockDiagnosticVMOptions -XX:-UseBASE64Intrinsics"
   image:
     repository: egovio/excel-ingestion
     tag: master-d673cfa
@@ -1323,6 +1353,7 @@ excel-ingestion:
   excel-ingestion-generation-init-topic: "excel-ingestion-generation-init"
 
 worker-registry:
+  java-tool-options: "-XX:+UnlockDiagnosticVMOptions -XX:-UseBASE64Intrinsics"
   namespace: egov
   replicas: 2
   initContainers:
@@ -1341,6 +1372,7 @@ worker-registry:
   memory_requests: 368Mi
 
 health-notification-service:
+  java-tool-options: "-XX:+UnlockDiagnosticVMOptions -XX:-UseBASE64Intrinsics"
   namespace: egov
   initContainers:
     dbMigration:
@@ -1362,6 +1394,7 @@ health-notification-service:
   egov-state-tenant-id: "demo"
 
 egov-notification-push:
+  java-tool-options: "-XX:+UnlockDiagnosticVMOptions -XX:-UseBASE64Intrinsics"
   namespace: egov
   initContainers:
     dbMigration:
@@ -1397,6 +1430,7 @@ transformer:
   spring-kafka-consumer-max-poll-records: 20
 
 health-attendance:
+  java-tool-options: "-XX:+UnlockDiagnosticVMOptions -XX:-UseBASE64Intrinsics"
   image:
     repository: egovio/health-attendance
     tag: master-5767379
@@ -1416,6 +1450,7 @@ health-attendance:
   egov-muster-roll-search-endpoint: "health-muster-roll/v1/_search"  
 
 health-expense:
+  java-tool-options: "-XX:+UnlockDiagnosticVMOptions -XX:-UseBASE64Intrinsics"
   image:
     repository: egovio/health-expense
     tag: master-94cbb75
@@ -1442,6 +1477,7 @@ health-expense:
   expense-v2-periodic-billing-enabled: "true"
 
 health-muster-roll:
+  java-tool-options: "-XX:+UnlockDiagnosticVMOptions -XX:-UseBASE64Intrinsics"
   image:
     repository: egovio/health-muster-roll
     tag: master-fcb1889
@@ -1481,6 +1517,7 @@ health-muster-roll:
   egov-mdms-service-endpoint-key: "mdms-v2/v1/_search"
 
 boundary-service:
+  java-tool-options: "-XX:+UnlockDiagnosticVMOptions -XX:-UseBASE64Intrinsics"
   image:
     repository: egovio/boundary-service
     tag: master-perf-ad568fb
@@ -1517,6 +1554,7 @@ dss-dashboard:
   central-instance-enabled: true
 
 egov-notification-mail:
+  java-tool-options: "-XX:+UnlockDiagnosticVMOptions -XX:-UseBASE64Intrinsics"
   image:
     repository: egovio/egov-notification-mail
     tag: DIGIT-2.9-LTS-07f47790b8-5
@@ -1525,6 +1563,7 @@ egov-notification-mail:
   central-instance-enabled: true
 
 egov-url-shortening:
+  java-tool-options: "-XX:+UnlockDiagnosticVMOptions -XX:-UseBASE64Intrinsics"
   image:
     repository: egovio/egov-url-shortening
     tag: DIGIT-2.9-LTS-07f47790b8-12
@@ -1556,6 +1595,7 @@ error-handler:
   central-instance-enabled: true
 
 user-otp:
+  java-tool-options: "-XX:+UnlockDiagnosticVMOptions -XX:-UseBASE64Intrinsics"
   image:
     repository: egovio/user-otp
     tag: v2.9.0-063968adc7-25

@@ -228,6 +228,7 @@ transformer:
 
 
 health-expense-calculator:
+  java-tool-options: "-XX:+UnlockDiagnosticVMOptions -XX:-UseBASE64Intrinsics"
   cpu_limits: 1000m
   memory_requests: 384Mi
   egov-localization-locale-code: en_LIBERIA
